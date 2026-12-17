@@ -7,7 +7,7 @@ set( APP_AUTHOR_EMAIL "jorgeluisah47@gmail.com" )
 project(
     WeaselShell
     DESCRIPTION "A simple desktop SHELL for Hyprland"
-    VERSION 0.0.001
+    VERSION 0.1
     LANGUAGES CXX
 )
 
@@ -19,11 +19,21 @@ set( CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/bin )
 set( CMAKE_AUTOMOC ON )
 
 find_package( Qt6 REQUIRED COMPONENTS Core Gui Qml Quick )
-# find_package( LayerShellQt REQUIRED )   # cuando metas layer-shell
+
+# Required to prevent "Core" QML module fail
+qt_standard_project_setup( REQUIRES 6.5 )
 
 add_executable(
     Weasel
     ${CMAKE_SOURCE_DIR}/src/weasel.cpp
+)
+
+# Core Module
+qt_add_qml_module(Weasel
+    URI Core
+    VERSION 0.1
+    QML_FILES
+        ./src/tail/Tail.qml
 )
 
 target_link_libraries(
@@ -32,6 +42,5 @@ target_link_libraries(
     Qt6::Gui
     Qt6::Qml
     Qt6::Quick
-    # LayerShellQt::Interface
 )
 

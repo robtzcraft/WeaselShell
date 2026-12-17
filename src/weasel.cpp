@@ -1,5 +1,6 @@
 
 #include <QGuiApplication>
+#include <QQmlApplicationEngine>
 #include <QDebug>
 
 int main( int argc, char *argv[ ] ) {
@@ -8,6 +9,10 @@ int main( int argc, char *argv[ ] ) {
     QGuiApplication *p = qApp;
     qDebug( ) << "Weasel running over: " << p;
     qDebug( ) << "Platform:" << QGuiApplication::platformName( );
+
+    QQmlApplicationEngine engine;
+    engine.loadFromModule( "Core", "Tail" );
+    qDebug( ) << "QmlEngine running...";
 
     return weasel.exec( );
 }
