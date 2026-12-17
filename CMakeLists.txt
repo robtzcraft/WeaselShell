@@ -19,6 +19,7 @@ set( CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/bin )
 set( CMAKE_AUTOMOC ON )
 
 find_package( Qt6 REQUIRED COMPONENTS Core Gui Qml Quick )
+find_package( LayerShellQt REQUIRED )
 
 # Required to prevent "Core" QML module fail
 qt_standard_project_setup( REQUIRES 6.5 )
@@ -42,5 +43,6 @@ target_link_libraries(
     Qt6::Gui
     Qt6::Qml
     Qt6::Quick
+    LayerShellQt::Interface
 )
 
