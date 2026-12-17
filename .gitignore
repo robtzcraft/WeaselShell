@@ -1,0 +1,13 @@
+
+# Build and binary files
+.cache/
+bin/
+build/
+
+# Other directories
+.vscode/
+
+# Files
+ROUTE.md
+compile
+
