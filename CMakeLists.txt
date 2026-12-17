@@ -27,6 +27,7 @@ qt_standard_project_setup( REQUIRES 6.5 )
 add_executable(
     Weasel
     ${CMAKE_SOURCE_DIR}/src/weasel.cpp
+    ${CMAKE_SOURCE_DIR}/src/tail/tail.cpp
 )
 
 # Core Module
